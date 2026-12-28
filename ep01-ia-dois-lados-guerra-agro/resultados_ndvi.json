@@ -1,0 +1,36 @@
+{
+  "cena_sentinel2": "S2C_MSIL2A_20250720T142101_R010_T20MRS_20250720T173918",
+  "data": "2025-07-20",
+  "nuvens_%": 0.0,
+  "recorte": "Apui-AM",
+  "bbox": [
+    -59.65,
+    -7.55,
+    -58.95,
+    -6.95
+  ],
+  "janela_px": [
+    2200,
+    2200
+  ],
+  "lado_km": 22.0,
+  "area_valida_ha": 48400,
+  "ndvi_medio": 0.476,
+  "classes": {
+    "vegetacao_densa (NDVI > 0,45)": {
+      "pixels": 3642272,
+      "%": 75.3,
+      "hectares": 36423
+    },
+    "vegetacao_rala/pastagem (0,20-0,45)": {
+      "pixels": 1155216,
+      "%": 23.9,
+      "hectares": 11552
+    },
+    "solo_exposto/agua (NDVI <= 0,20)": {
+      "pixels": 42512,
+      "%": 0.9,
+      "hectares": 425
+    }
+  }
+}
