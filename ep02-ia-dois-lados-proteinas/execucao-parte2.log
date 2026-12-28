@@ -1,0 +1,11 @@
+==========================================================================
+PARTE 2 — A cadeia da artemisinina no KEGG (dados reais da API)
+==========================================================================
+  Via de referência: map00909 — Sesquiterpenoid and triterpenoid biosynthesis
+  find/compound/artemisinic acid -> ['C20309\tArtemisinate; Artemisinic acid']
+  find/compound/amorpha -> ['C16028\tAmorpha-4,11-diene']
+  C20309 (Artemisinate; Artemisinic acid): enzimas=['1.14.14.114'] reações=['R10025', 'R10026']
+  C16028 (Amorpha-4,11-diene): enzimas=['1.14.14.114', '4.2.3.24'] reações=['R07630', 'R10023', 'R10026']
+  EC 1.14.14.114 = amorpha-4,11-diene 12-monooxygenase; CYP71AV1
+  EC 4.2.3.24 = amorpha-4,11-diene synthase; amorphadiene synthase
+resultados_ep2.json atualizado (Parte 2 substituída)

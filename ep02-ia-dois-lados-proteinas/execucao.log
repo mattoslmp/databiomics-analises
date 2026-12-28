@@ -1,0 +1,50 @@
+==========================================================================
+PARTE 1 — ESM2 lê proteínas e o classificador adivinha a família
+==========================================================================
+  Globinas: baixadas=80 limpas/únicas=72 usadas=40
+  Citocromos P450: baixadas=80 limpas/únicas=80 usadas=40
+  Quinases: baixadas=80 limpas/únicas=80 usadas=40
+  Lisozimas: baixadas=80 limpas/únicas=75 usadas=40
+  TOTAL: 160 proteínas
+Loading weights:   0%|          | 0/198 [00:00<?, ?it/s]Loading weights:   8%|▊         | 16/198 [00:00<00:02, 71.90it/s]Loading weights: 100%|██████████| 198/198 [00:00<00:00, 859.91it/s]
+[transformers] [1mEsmModel LOAD REPORT[0m from: facebook/esm2_t12_35M_UR50D
+Key                       | Status     | 
+--------------------------+------------+-
+lm_head.dense.bias        | UNEXPECTED | 
+lm_head.dense.weight      | UNEXPECTED | 
+lm_head.layer_norm.weight | UNEXPECTED | 
+lm_head.layer_norm.bias   | UNEXPECTED | 
+lm_head.bias              | UNEXPECTED | 
+pooler.dense.weight       | MISSING    | 
+pooler.dense.bias         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+    ESM2: 20/160 proteínas processadas
+    ESM2: 40/160 proteínas processadas
+    ESM2: 60/160 proteínas processadas
+    ESM2: 80/160 proteínas processadas
+    ESM2: 100/160 proteínas processadas
+    ESM2: 120/160 proteínas processadas
+    ESM2: 140/160 proteínas processadas
+    ESM2: 160/160 proteínas processadas
+/home/hatch/workspace/.venv-sadtalker/lib/python3.12/site-packages/sklearn/linear_model/_logistic.py:1556: FutureWarning: 'C' was deprecated in version 1.10 and will be removed in 1.14. Use alpha instead. Note that setting the new parameter alpha=1/C gives the same results as the old C. You can avoid this warning by setting alpha and leaving C to its default.
+  warnings.warn(depr_msg, FutureWarning)
+  PROVA: acurácia recontada do CSV = 0.9792 (sklearn: 0.9792) — confere ✔
+  TESTE: 48 proteínas nunca vistas no treino
+  Regressão logística: acurácia 97.9% (balanceada 97.9%) | acaso = 25%
+  Centróide mais próximo: acurácia 97.9%
+    Globinas: precisão 92% · recall 100% · suporte 12
+    Citocromos P450: precisão 100% · recall 100% · suporte 12
+    Quinases: precisão 100% · recall 100% · suporte 12
+    Lisozimas: precisão 100% · recall 92% · suporte 12
+==========================================================================
+PARTE 2 — A via da artemisinina no KEGG (dados reais da API)
+==========================================================================
+  find/pathway/artemisinin ->
+  map00909: 0 compostos distintos · 0 números EC citados · 0 KOs citados
+  menciona amorfa-4,11-dieno: False · ácido artemisínico: False
+  ERRO ao consultar o KEGG: HTTP Error 400: Bad Request (registrado, sem inventar)
+==========================================================================
+resultados_ep2.json salvo · tempo total 1203.7s

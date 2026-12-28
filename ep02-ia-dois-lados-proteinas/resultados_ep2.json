@@ -1,0 +1,139 @@
+{
+  "episodio": "IA: Os Dois Lados — Ep. 2 (código da Etapa 1)",
+  "gerado_em": "2026-12-28T18:56:20+0000",
+  "parte1_esm2_familias": {
+    "modelo": "facebook/esm2_t12_35M_UR50D",
+    "dimensao_embedding": 480,
+    "dataset": {
+      "Globinas": {
+        "consulta_uniprot": "family:\"Globin family\" AND reviewed:true AND length:[100 TO 220]",
+        "baixadas": 80,
+        "limpas_unicas": 72,
+        "usadas": 40
+      },
+      "Citocromos P450": {
+        "consulta_uniprot": "protein_name:\"Cytochrome P450\" AND reviewed:true AND length:[400 TO 600]",
+        "baixadas": 80,
+        "limpas_unicas": 80,
+        "usadas": 40
+      },
+      "Quinases": {
+        "consulta_uniprot": "family:\"Protein kinase superfamily\" AND reviewed:true AND length:[250 TO 650]",
+        "baixadas": 80,
+        "limpas_unicas": 80,
+        "usadas": 40
+      },
+      "Lisozimas": {
+        "consulta_uniprot": "protein_name:\"Lysozyme\" AND reviewed:true AND length:[100 TO 220]",
+        "baixadas": 80,
+        "limpas_unicas": 75,
+        "usadas": 40
+      }
+    },
+    "total_proteinas": 160,
+    "treino": 112,
+    "teste": 48,
+    "acuracia_logreg_teste": 0.9791666666666666,
+    "acuracia_balanceada_logreg": 0.9791666666666666,
+    "acuracia_centroide_teste": 0.9791666666666666,
+    "acaso_4_classes": 0.25,
+    "por_classe": {
+      "Globinas": {
+        "precisao": 0.9230769230769231,
+        "recall": 1.0,
+        "f1": 0.96,
+        "suporte": 12
+      },
+      "Citocromos P450": {
+        "precisao": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "suporte": 12
+      },
+      "Quinases": {
+        "precisao": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "suporte": 12
+      },
+      "Lisozimas": {
+        "precisao": 1.0,
+        "recall": 0.9166666666666666,
+        "f1": 0.9565217391304348,
+        "suporte": 12
+      }
+    },
+    "matriz_confusao_ordem": [
+      "Globinas",
+      "Citocromos P450",
+      "Quinases",
+      "Lisozimas"
+    ],
+    "matriz_confusao": [
+      [
+        12,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        12,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        12,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        11
+      ]
+    ],
+    "pca_variancia_explicada": [
+      0.26827640708103034,
+      0.23329098300405396
+    ],
+    "prova_recontagem_csv": 0.9791666666666666
+  },
+  "parte2_kegg_via_artemisinina": {
+    "via_referencia": "map00909 — Sesquiterpenoid and triterpenoid biosynthesis",
+    "compostos": {
+      "acido_artemisinico": {
+        "codigo_kegg": "C20309",
+        "nome_kegg": "Artemisinate; Artemisinic acid",
+        "enzimas_ec": [
+          "1.14.14.114"
+        ],
+        "reacoes": [
+          "R10025",
+          "R10026"
+        ]
+      },
+      "amorfa_4_11_dieno": {
+        "codigo_kegg": "C16028",
+        "nome_kegg": "Amorpha-4,11-diene",
+        "enzimas_ec": [
+          "1.14.14.114",
+          "4.2.3.24"
+        ],
+        "reacoes": [
+          "R07630",
+          "R10023",
+          "R10026"
+        ]
+      }
+    },
+    "nomes_oficiais_ec": {
+      "1.14.14.114": "amorpha-4,11-diene 12-monooxygenase; CYP71AV1",
+      "4.2.3.24": "amorpha-4,11-diene synthase; amorphadiene synthase"
+    }
+  },
+  "tempo_total_s": 1203.7,
+  "parte2_recorrida_em": "2026-12-28T19:19:18+0000"
+}
