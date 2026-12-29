@@ -1,6 +1,6 @@
 {
   "episodio": "IA: Os Dois Lados — Ep. 2 (código da Etapa 1)",
-  "gerado_em": "2026-12-28T18:56:20+0000",
+  "gerado_em": "2026-12-28T20:42:04+0000",
   "parte1_esm2_familias": {
     "modelo": "facebook/esm2_t12_35M_UR50D",
     "dimensao_embedding": 480,
@@ -9,24 +9,28 @@
         "consulta_uniprot": "family:\"Globin family\" AND reviewed:true AND length:[100 TO 220]",
         "baixadas": 80,
         "limpas_unicas": 72,
+        "duplicatas_de_outra_familia_removidas": 0,
         "usadas": 40
       },
       "Citocromos P450": {
         "consulta_uniprot": "protein_name:\"Cytochrome P450\" AND reviewed:true AND length:[400 TO 600]",
         "baixadas": 80,
         "limpas_unicas": 80,
+        "duplicatas_de_outra_familia_removidas": 0,
         "usadas": 40
       },
       "Quinases": {
         "consulta_uniprot": "family:\"Protein kinase superfamily\" AND reviewed:true AND length:[250 TO 650]",
         "baixadas": 80,
         "limpas_unicas": 80,
+        "duplicatas_de_outra_familia_removidas": 0,
         "usadas": 40
       },
       "Lisozimas": {
         "consulta_uniprot": "protein_name:\"Lysozyme\" AND reviewed:true AND length:[100 TO 220]",
         "baixadas": 80,
         "limpas_unicas": 75,
+        "duplicatas_de_outra_familia_removidas": 0,
         "usadas": 40
       }
     },
@@ -36,7 +40,35 @@
     "acuracia_logreg_teste": 0.9791666666666666,
     "acuracia_balanceada_logreg": 0.9791666666666666,
     "acuracia_centroide_teste": 0.9791666666666666,
+    "acuracia_baseline_so_comprimento": 0.5416666666666666,
+    "comprimentos_por_familia": {
+      "Globinas": {
+        "min": 141,
+        "max": 190,
+        "media": 149.8
+      },
+      "Citocromos P450": {
+        "min": 469,
+        "max": 556,
+        "media": 505.6
+      },
+      "Quinases": {
+        "min": 305,
+        "max": 647,
+        "media": 476.5
+      },
+      "Lisozimas": {
+        "min": 127,
+        "max": 215,
+        "media": 150.8
+      }
+    },
     "acaso_4_classes": 0.25,
+    "ressalvas": [
+      "As proteínas do teste nunca foram vistas pelo CLASSIFICADOR (treino/teste separados aqui); o PRÉ-TREINO do ESM2 pode ter incluído essas sequências — não afirmamos o contrário.",
+      "O split é aleatório dentro de cada família: proteínas evolutivamente próximas podem cair dos dois lados.",
+      "A baseline só-comprimento mede quanto do acerto viria só do tamanho da sequência (as faixas de comprimento diferem entre famílias); o número dos embeddings deve ser lido junto dela."
+    ],
     "por_classe": {
       "Globinas": {
         "precisao": 0.9230769230769231,
@@ -134,6 +166,5 @@
       "4.2.3.24": "amorpha-4,11-diene synthase; amorphadiene synthase"
     }
   },
-  "tempo_total_s": 1203.7,
-  "parte2_recorrida_em": "2026-12-28T19:19:18+0000"
+  "tempo_total_s": 1442.7
 }

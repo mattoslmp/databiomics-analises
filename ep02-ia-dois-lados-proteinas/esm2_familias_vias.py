@@ -59,6 +59,14 @@ Fontes:
 Uso: python esm2_familias_vias.py
 Requer: torch, transformers, scikit-learn, matplotlib, numpy + internet
 (UniProt e KEGG). O modelo ESM2 é baixado do Hugging Face na 1ª vez.
+
+REVISÃO 2 (28/12/2026, pós-adjudicação da revisão do ChatGPT Pro):
+deduplicação GLOBAL entre famílias, descarte de sequência vazia, aborto
+explícito se uma família tiver < 40 sequências, BASELINE só-comprimento
+no mesmo split, busca no KEGG por correspondência exata de nome (sem
+pegar a 1ª linha em silêncio) e preservação dos resultados anteriores se
+a recorrida da Parte 2 falhar. Os números do episódio são os DESTA
+execução (ver resultados_ep2.json e execucao-revisao2.log).
 """
 
 import csv
@@ -119,26 +127,51 @@ def baixar_fasta(consulta, limite=80):
 
 def coletar_dataset():
     """Baixa, limpa (só aminoácidos padrão), deduplica e amostra de forma
-    determinística N_POR_FAMILIA proteínas por família."""
+    determinística N_POR_FAMILIA proteínas por família.
+
+    Correções da adjudicação da revisão externa (28/12/2026):
+      - sequência VAZIA é descartada explicitamente;
+      - a deduplicação é GLOBAL: uma sequência que aparece em duas
+        consultas só entra na PRIMEIRA família que a reivindica (antes a
+        dedup era por família e a mesma sequência podia entrar em duas,
+        vazando entre os grupos);
+      - família com menos de N_POR_FAMILIA sequências limpas únicas
+        ABORTA a corrida com erro claro (antes aceitaria em silêncio um
+        dataset menor que o anunciado)."""
     rng = random.Random(SEMENTE)
     dataset = []   # (acessão, família, sequência)
     relatorio = {}
+    vistos_global = set()   # sequências já reivindicadas por outra família
     for familia, consulta in FAMILIAS:
         brutas = baixar_fasta(consulta)
         limpas, vistos = [], set()
+        dup_global = 0
         for acc, seq in brutas:
+            if not seq:
+                continue                      # fora: sequência vazia
             if set(seq) - AA_VALIDOS:
                 continue                      # fora: ambíguos/não-padrão
             if seq in vistos:
-                continue                      # duplicata exata
+                continue                      # duplicata exata na família
+            if seq in vistos_global:
+                dup_global += 1               # já entrou em outra família
+                continue
             vistos.add(seq)
             limpas.append((acc, seq))
+        if len(limpas) < N_POR_FAMILIA:
+            raise RuntimeError(
+                f"Família {familia}: só {len(limpas)} sequências limpas "
+                f"únicas (< {N_POR_FAMILIA} exigidas). Corrida abortada — "
+                "nada de aceitar dataset menor em silêncio.")
         rng.shuffle(limpas)
         escolhidas = limpas[:N_POR_FAMILIA]
+        for _, seq in escolhidas:
+            vistos_global.add(seq)
         relatorio[familia] = {
             "consulta_uniprot": consulta,
             "baixadas": len(brutas),
             "limpas_unicas": len(limpas),
+            "duplicatas_de_outra_familia_removidas": dup_global,
             "usadas": len(escolhidas),
         }
         for acc, seq in escolhidas:
@@ -217,6 +250,25 @@ def parte1():
     acc_lr = accuracy_score(yte, pred_lr)
     acc_nc = accuracy_score(yte, pred_nc)
     bal_lr = balanced_accuracy_score(yte, pred_lr)
+
+    # BASELINE HONESTA (pedida na adjudicação da revisão externa):
+    # um classificador que enxerga UM número só — o COMPRIMENTO da
+    # sequência — no MESMO split treino/teste. As famílias têm faixas de
+    # comprimento diferentes, então parte do acerto poderia vir só do
+    # tamanho; este número é o contraponto que dá credibilidade aos
+    # 97,9% dos embeddings (e vai pro roteiro, ao lado deles).
+    comprimentos = np.array([len(seq) for _, _, seq in dataset],
+                            dtype=float).reshape(-1, 1)
+    scaler_comp = StandardScaler().fit(comprimentos[idx_treino])
+    lr_comp = LogisticRegression(max_iter=5000, C=1.0)
+    lr_comp.fit(scaler_comp.transform(comprimentos[idx_treino]), ytr)
+    pred_comp = lr_comp.predict(scaler_comp.transform(comprimentos[idx_teste]))
+    acc_comp = accuracy_score(yte, pred_comp)
+    comp_stats = {}
+    for fam in familias:
+        cs = [len(seq) for _, f, seq in dataset if f == fam]
+        comp_stats[fam] = {"min": min(cs), "max": max(cs),
+                           "media": round(float(np.mean(cs)), 1)}
     rep = classification_report(yte, pred_lr, labels=familias,
                                 output_dict=True, zero_division=0)
     confusao = confusion_matrix(yte, pred_lr, labels=familias).tolist()
@@ -277,10 +329,13 @@ def parte1():
     print(f"  PROVA: acurácia recontada do CSV = {acc_prova:.4f} "
           f"(sklearn: {acc_lr:.4f}) — confere ✔")
 
-    print(f"  TESTE: {len(idx_teste)} proteínas nunca vistas no treino")
+    print(f"  TESTE: {len(idx_teste)} proteínas nunca vistas no treino "
+          "DO CLASSIFICADOR (o pré-treino do ESM2 pode tê-las visto)")
     print(f"  Regressão logística: acurácia {acc_lr*100:.1f}% "
           f"(balanceada {bal_lr*100:.1f}%) | acaso = 25%")
     print(f"  Centróide mais próximo: acurácia {acc_nc*100:.1f}%")
+    print(f"  BASELINE só-comprimento (1 número): acurácia "
+          f"{acc_comp*100:.1f}% no mesmo teste")
     for fam in familias:
         print(f"    {fam}: precisão {rep[fam]['precision']*100:.0f}% · "
               f"recall {rep[fam]['recall']*100:.0f}% · "
@@ -296,7 +351,20 @@ def parte1():
         "acuracia_logreg_teste": acc_lr,
         "acuracia_balanceada_logreg": bal_lr,
         "acuracia_centroide_teste": acc_nc,
+        "acuracia_baseline_so_comprimento": acc_comp,
+        "comprimentos_por_familia": comp_stats,
         "acaso_4_classes": 0.25,
+        "ressalvas": [
+            "As proteínas do teste nunca foram vistas pelo CLASSIFICADOR "
+            "(treino/teste separados aqui); o PRÉ-TREINO do ESM2 pode ter "
+            "incluído essas sequências — não afirmamos o contrário.",
+            "O split é aleatório dentro de cada família: proteínas "
+            "evolutivamente próximas podem cair dos dois lados.",
+            "A baseline só-comprimento mede quanto do acerto viria só do "
+            "tamanho da sequência (as faixas de comprimento diferem "
+            "entre famílias); o número dos embeddings deve ser lido "
+            "junto dela.",
+        ],
         "por_classe": {f: {"precisao": rep[f]["precision"],
                            "recall": rep[f]["recall"],
                            "f1": rep[f]["f1-score"],
@@ -357,22 +425,47 @@ def parte2():
         print(f"  Via de referência: map00909 — {nome_via}")
 
         # Os dois compostos-chave da cadeia (busca real no KEGG).
+        # Correção da adjudicação: a busca pode devolver VÁRIOS compostos
+        # e a versão anterior pegava a 1ª linha em silêncio. Agora só
+        # aceitamos correspondência EXATA de nome (o nome-alvo entre os
+        # sinônimos da entrada); ambiguidade real é registrada com os
+        # candidatos e o composto fica NÃO resolvido — nunca chutamos.
         compostos = {}
-        for rotulo, termo in [("acido_artemisinico", "artemisinic acid"),
-                              ("amorfa_4_11_dieno", "amorpha")]:
+        for rotulo, termo, alvo in [
+                ("acido_artemisinico", "artemisinic acid", "artemisinic acid"),
+                ("amorfa_4_11_dieno", "amorpha", "amorpha-4,11-diene")]:
             resp = kegg_get("find/compound/" + urllib.parse.quote(termo))
             linhas = [l for l in resp.strip().splitlines() if l.strip()]
             print(f"  find/compound/{termo} -> {linhas}")
-            if linhas:
-                cod, nome = linhas[0].split("\t", 1)
-                compostos[rotulo] = {"codigo_kegg": cod.strip(),
-                                     "nome_kegg": nome.strip()}
+            candidatos = []
+            for l in linhas:
+                if "\t" not in l:
+                    continue
+                cod, nome = l.split("\t", 1)
+                sinonimos = [s.strip().lower() for s in nome.split(";")]
+                candidatos.append((cod.strip(), nome.strip(), sinonimos))
+            exatos = [(c, n) for c, n, s in candidatos if alvo in s]
+            if len(exatos) == 1:
+                cod, nome = exatos[0]
+                compostos[rotulo] = {"codigo_kegg": cod,
+                                     "nome_kegg": nome}
+            else:
+                compostos[rotulo] = {
+                    "nao_resolvido": True,
+                    "motivo": (f"{len(exatos)} correspondências exatas "
+                               f"p/ '{alvo}'"),
+                    "candidatos": [c for c, _, _ in candidatos],
+                }
+                print(f"  ⚠️ {rotulo}: ambíguo/sem exato — registrado, "
+                      "sem chutar o primeiro resultado")
         achados["compostos"] = compostos
 
         # Elos: enzimas (EC) e reações ligadas a cada composto + nome
         # oficial de cada enzima, lido da entrada EC do próprio KEGG.
         nomes_ec = {}
         for rotulo, info in compostos.items():
+            if info.get("nao_resolvido"):
+                continue          # ambíguo: sem código, sem links (registrado)
             cod = info["codigo_kegg"]
             links_ec = kegg_get(f"link/enzyme/{cod}")
             ecs = sorted({l.split("\tec:")[1].strip()
@@ -402,10 +495,24 @@ def main():
     if "--so-parte2" in sys.argv:
         # Recorrida só da Parte 2 (ex.: correção de endpoint do KEGG),
         # fundida no resultados_ep2.json existente sem tocar na Parte 1.
+        # Correção da adjudicação: se a recorrida FALHAR (KEGG fora do
+        # ar), os resultados bons anteriores são PRESERVADOS — a versão
+        # anterior sobrescrevia o JSON com o erro e ainda retornava
+        # sucesso.
         caminho = os.path.join(AQUI, "resultados_ep2.json")
         with open(caminho) as f:
             resultados = json.load(f)
-        resultados["parte2_kegg_via_artemisinina"] = parte2()
+        nova = parte2()
+        if "erro" in nova:
+            resultados["parte2_tentativa_falha"] = {
+                "em": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+                "erro": nova["erro"],
+            }
+            with open(caminho, "w") as f:
+                json.dump(resultados, f, indent=2, ensure_ascii=False)
+            print("⚠️ Parte 2 falhou — resultados anteriores PRESERVADOS")
+            return 1
+        resultados["parte2_kegg_via_artemisinina"] = nova
         resultados["parte2_recorrida_em"] = time.strftime("%Y-%m-%dT%H:%M:%S%z")
         with open(caminho, "w") as f:
             json.dump(resultados, f, indent=2, ensure_ascii=False)

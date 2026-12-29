@@ -40,6 +40,18 @@ reações de cada um e lê o nome oficial de cada enzima.
   (2006). O amorfa-4,11-dieno (C16028) está ligado a ela e à **EC
   4.2.3.24** (*"amorpha-4,11-diene synthase"* — a ADS do mesmo artigo).
 
+**Revisão 2 (28/12/2026 — pós-revisão externa adjudicada):** o código foi
+corrigido (deduplicação GLOBAL entre famílias, descarte de sequência
+vazia, aborto explícito se uma família tiver < 40 sequências, busca no
+KEGG por correspondência exata de nome, preservação dos resultados em
+caso de falha) e RE-EXECUTADO (`execucao-revisao2.log`; o
+`resultados_ep2.json` atual é desta corrida). A dedup global removeu 0
+duplicatas (as consultas não colidem) e o resultado se manteve: 97,9%
+(47/48). Nova **baseline honesta**: um classificador que enxerga UM
+número só — o comprimento da sequência — acerta **54,2%** no mesmo
+teste. As proteínas do teste nunca foram vistas pelo CLASSIFICADOR; o
+pré-treino do ESM2 pode tê-las visto, e não afirmamos o contrário.
+
 ## Arquivos
 
 | Arquivo | O que é |
