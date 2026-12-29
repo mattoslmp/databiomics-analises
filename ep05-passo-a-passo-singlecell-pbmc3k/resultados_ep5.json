@@ -1,0 +1,83 @@
+{
+  "dataset": "PBMC 3k (10x Genomics), doador saudável, hg19, Cell Ranger 1.1.0",
+  "seed": 0,
+  "celulas_antes_qc": 2700,
+  "genes_na_matriz": 32738,
+  "celulas_depois_qc": 2638,
+  "celulas_removidas_qc": 62,
+  "cortes_qc": {
+    "min_genes": 200,
+    "max_genes": 2500,
+    "max_pct_mt": 5.0
+  },
+  "n_hvg": 2000,
+  "variancia_pc1_pc2_pct": 3.5,
+  "n_clusters": 7,
+  "celulas_por_cluster": {
+    "0": 443,
+    "1": 343,
+    "2": 1164,
+    "3": 181,
+    "4": 457,
+    "5": 34,
+    "6": 16
+  },
+  "top3_marcadores_por_cluster": {
+    "0": [
+      "NKG7",
+      "CST7",
+      "GZMA"
+    ],
+    "1": [
+      "CD74",
+      "CD79A",
+      "HLA-DRA"
+    ],
+    "2": [
+      "LDHB",
+      "RPS12",
+      "RPS25"
+    ],
+    "3": [
+      "LST1",
+      "FCER1G",
+      "COTL1"
+    ],
+    "4": [
+      "LYZ",
+      "S100A9",
+      "S100A8"
+    ],
+    "5": [
+      "HLA-DPA1",
+      "HLA-DPB1",
+      "HLA-DRB1"
+    ],
+    "6": [
+      "PPBP",
+      "GPX1",
+      "CALM3"
+    ]
+  },
+  "anotacao_clusters": {
+    "0": "Células T CD8",
+    "1": "Células B",
+    "2": "Células T CD4",
+    "3": "Monócitos FCGR3A (CD16)",
+    "4": "Monócitos CD14",
+    "5": "Células dendríticas",
+    "6": "Plaquetas (megacariócitos)"
+  },
+  "celulas_por_tipo": {
+    "Células T CD4": 1164,
+    "Monócitos CD14": 457,
+    "Células T CD8": 443,
+    "Células B": 343,
+    "Monócitos FCGR3A (CD16)": 181,
+    "Células dendríticas": 34,
+    "Plaquetas (megacariócitos)": 16
+  },
+  "versoes": {
+    "scanpy": "1.12.6"
+  }
+}
