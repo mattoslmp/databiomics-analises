@@ -1,0 +1,1344 @@
+{
+  "episodio": "Arquiteturas da IA — Ep. 3 v4 (teste de anotação)",
+  "continua": "IA: Os Dois Lados — Ep. 2 (família · via · EC · termos GO/localização celular)",
+  "fonte_proteinas": "UniProt Swiss-Prot (reviewed:true)",
+  "gerado_em": "2026-12-29T01:51:23+0000",
+  "parte1_familia": {
+    "modelo": "facebook/esm2_t12_35M_UR50D",
+    "dimensao_embedding": 480,
+    "dataset": {
+      "Globinas": {
+        "consulta_uniprot": "family:\"Globin family\" AND reviewed:true AND length:[100 TO 220]",
+        "baixadas": 80,
+        "limpas_unicas": 72,
+        "duplicatas_de_outra_familia_removidas": 0,
+        "usadas": 40
+      },
+      "Citocromos P450": {
+        "consulta_uniprot": "protein_name:\"Cytochrome P450\" AND reviewed:true AND length:[400 TO 600]",
+        "baixadas": 80,
+        "limpas_unicas": 80,
+        "duplicatas_de_outra_familia_removidas": 0,
+        "usadas": 40
+      },
+      "Quinases": {
+        "consulta_uniprot": "family:\"Protein kinase superfamily\" AND reviewed:true AND length:[250 TO 650]",
+        "baixadas": 80,
+        "limpas_unicas": 80,
+        "duplicatas_de_outra_familia_removidas": 0,
+        "usadas": 40
+      },
+      "Lisozimas": {
+        "consulta_uniprot": "protein_name:\"Lysozyme\" AND reviewed:true AND length:[100 TO 220]",
+        "baixadas": 80,
+        "limpas_unicas": 75,
+        "duplicatas_de_outra_familia_removidas": 0,
+        "usadas": 40
+      }
+    },
+    "comparacao_base_ep2": {
+      "acessoes_ep2": 160,
+      "acessoes_ep3": 160,
+      "identicas": true,
+      "so_no_ep3": [],
+      "so_no_ep2": []
+    },
+    "total_proteinas": 160,
+    "treino": 112,
+    "teste": 48,
+    "acuracia_logreg_teste": 0.9791666666666666,
+    "acuracia_balanceada_logreg": 0.9791666666666666,
+    "acuracia_centroide_teste": 0.9791666666666666,
+    "acuracia_baseline_so_comprimento": 0.5416666666666666,
+    "comprimentos_por_familia": {
+      "Globinas": {
+        "min": 141,
+        "max": 190,
+        "media": 149.8
+      },
+      "Citocromos P450": {
+        "min": 469,
+        "max": 556,
+        "media": 505.6
+      },
+      "Quinases": {
+        "min": 305,
+        "max": 647,
+        "media": 476.5
+      },
+      "Lisozimas": {
+        "min": 127,
+        "max": 215,
+        "media": 150.8
+      }
+    },
+    "acaso_4_classes": 0.25,
+    "por_classe": {
+      "Globinas": {
+        "precisao": 0.9230769230769231,
+        "recall": 1.0,
+        "f1": 0.96,
+        "suporte": 12
+      },
+      "Citocromos P450": {
+        "precisao": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "suporte": 12
+      },
+      "Quinases": {
+        "precisao": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "suporte": 12
+      },
+      "Lisozimas": {
+        "precisao": 1.0,
+        "recall": 0.9166666666666666,
+        "f1": 0.9565217391304348,
+        "suporte": 12
+      }
+    },
+    "matriz_confusao_ordem": [
+      "Globinas",
+      "Citocromos P450",
+      "Quinases",
+      "Lisozimas"
+    ],
+    "matriz_confusao": [
+      [
+        12,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        12,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        12,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        11
+      ]
+    ],
+    "pca_variancia_explicada": [
+      0.26827640708103034,
+      0.23329098300405396
+    ],
+    "prova_recontagem_csv": 0.9791666666666666,
+    "erros_teste": [
+      {
+        "acessao": "P00720",
+        "real": "Lisozimas",
+        "predita": "Globinas"
+      }
+    ]
+  },
+  "parte2_via_ec_e_parte3_go": {
+    "proteinas_consultadas": 48,
+    "entradas_nao_revisadas_excluidas": [],
+    "com_ec_uniprot": 37,
+    "com_via_kegg": 24,
+    "com_ec_e_via": 20,
+    "com_termo_go_cc": 47,
+    "vias_mais_frequentes": [
+      {
+        "via": "Metabolic pathways",
+        "proteinas": 10
+      },
+      {
+        "via": "Retinol metabolism",
+        "proteinas": 6
+      },
+      {
+        "via": "Metabolism of xenobiotics by cytochrome P450",
+        "proteinas": 4
+      },
+      {
+        "via": "Steroid hormone biosynthesis",
+        "proteinas": 4
+      },
+      {
+        "via": "African trypanosomiasis",
+        "proteinas": 3
+      },
+      {
+        "via": "Malaria",
+        "proteinas": 3
+      },
+      {
+        "via": "Tryptophan metabolism",
+        "proteinas": 3
+      },
+      {
+        "via": "Chemical carcinogenesis - receptor activation",
+        "proteinas": 3
+      },
+      {
+        "via": "Chemical carcinogenesis - DNA adducts",
+        "proteinas": 3
+      },
+      {
+        "via": "Phagocytosis",
+        "proteinas": 3
+      }
+    ],
+    "concordancia_go_cc_por_familia_predita": {
+      "Citocromos P450": {
+        "proteinas_com_termo_go_cc": 12,
+        "termo_modal": "endoplasmic reticulum membrane",
+        "proteinas_com_termo_modal": 10,
+        "fracao": 0.8333
+      },
+      "Globinas": {
+        "proteinas_com_termo_go_cc": 13,
+        "termo_modal": "hemoglobin complex",
+        "proteinas_com_termo_modal": 7,
+        "fracao": 0.5385
+      },
+      "Lisozimas": {
+        "proteinas_com_termo_go_cc": 11,
+        "termo_modal": "extracellular region",
+        "proteinas_com_termo_modal": 10,
+        "fracao": 0.9091
+      },
+      "Quinases": {
+        "proteinas_com_termo_go_cc": 11,
+        "termo_modal": "cytosol",
+        "proteinas_com_termo_modal": 7,
+        "fracao": 0.6364
+      }
+    },
+    "concordancia_go_cc_global": 0.7234,
+    "definicao_concordancia": "Fração das proteínas da família predita (entre as que têm pelo menos um termo GO de componente celular) que carregam o termo de localização mais frequente daquela família.",
+    "por_proteina": {
+      "P01959": {
+        "familia_real": "Globinas",
+        "familia_predita": "Globinas",
+        "ecs_uniprot": [],
+        "genes_kegg": [
+          "eai:106836157"
+        ],
+        "vias_kegg": [
+          {
+            "codigo": "eai05143",
+            "nome": "African trypanosomiasis"
+          },
+          {
+            "codigo": "eai05144",
+            "nome": "Malaria"
+          }
+        ],
+        "go_componente_celular": [
+          "blood microparticle",
+          "haptoglobin-hemoglobin complex",
+          "hemoglobin complex"
+        ]
+      },
+      "Q921A4": {
+        "familia_real": "Globinas",
+        "familia_predita": "Globinas",
+        "ecs_uniprot": [
+          "1.11.1.-",
+          "1.14.12.-",
+          "1.15.1.1",
+          "1.7.-.-"
+        ],
+        "genes_kegg": [
+          "rno:170520"
+        ],
+        "vias_kegg": [],
+        "go_componente_celular": [
+          "cytoplasm",
+          "cytosol",
+          "neuron projection",
+          "neuronal cell body",
+          "nuclear speck",
+          "nucleus"
+        ]
+      },
+      "P01942": {
+        "familia_real": "Globinas",
+        "familia_predita": "Globinas",
+        "ecs_uniprot": [],
+        "genes_kegg": [],
+        "vias_kegg": [],
+        "go_componente_celular": [
+          "extracellular region",
+          "haptoglobin-hemoglobin complex",
+          "hemoglobin complex",
+          "myelin sheath"
+        ]
+      },
+      "P02088": {
+        "familia_real": "Globinas",
+        "familia_predita": "Globinas",
+        "ecs_uniprot": [],
+        "genes_kegg": [
+          "mmu:100503605",
+          "mmu:101488143"
+        ],
+        "vias_kegg": [
+          {
+            "codigo": "mmu05143",
+            "nome": "African trypanosomiasis"
+          },
+          {
+            "codigo": "mmu05144",
+            "nome": "Malaria"
+          }
+        ],
+        "go_componente_celular": [
+          "extracellular region",
+          "haptoglobin-hemoglobin complex",
+          "hemoglobin complex",
+          "myelin sheath"
+        ]
+      },
+      "Q22663": {
+        "familia_real": "Globinas",
+        "familia_predita": "Globinas",
+        "ecs_uniprot": [],
+        "genes_kegg": [
+          "cel:CELE_T22C1.2"
+        ],
+        "vias_kegg": [],
+        "go_componente_celular": [
+          "cytoplasm",
+          "membrane",
+          "nuclear lamina",
+          "plasma membrane"
+        ]
+      },
+      "O04986": {
+        "familia_real": "Globinas",
+        "familia_predita": "Globinas",
+        "ecs_uniprot": [
+          "1.7.2.-"
+        ],
+        "genes_kegg": [
+          "dosa:Os03g0233900",
+          "osa:4332166"
+        ],
+        "vias_kegg": [],
+        "go_componente_celular": [
+          "cytoplasm",
+          "nucleus"
+        ]
+      },
+      "P02077": {
+        "familia_real": "Globinas",
+        "familia_predita": "Globinas",
+        "ecs_uniprot": [],
+        "genes_kegg": [
+          "chx:102175876"
+        ],
+        "vias_kegg": [
+          {
+            "codigo": "chx05143",
+            "nome": "African trypanosomiasis"
+          },
+          {
+            "codigo": "chx05144",
+            "nome": "Malaria"
+          }
+        ],
+        "go_componente_celular": [
+          "blood microparticle",
+          "haptoglobin-hemoglobin complex",
+          "hemoglobin complex"
+        ]
+      },
+      "Q90486": {
+        "familia_real": "Globinas",
+        "familia_predita": "Globinas",
+        "ecs_uniprot": [],
+        "genes_kegg": [
+          "dre:30216",
+          "dre:504174"
+        ],
+        "vias_kegg": [],
+        "go_componente_celular": [
+          "haptoglobin-hemoglobin complex",
+          "hemoglobin complex"
+        ]
+      },
+      "P06636": {
+        "familia_real": "Globinas",
+        "familia_predita": "Globinas",
+        "ecs_uniprot": [],
+        "genes_kegg": [],
+        "vias_kegg": [],
+        "go_componente_celular": [
+          "blood microparticle",
+          "haptoglobin-hemoglobin complex",
+          "hemoglobin complex"
+        ]
+      },
+      "P02133": {
+        "familia_real": "Globinas",
+        "familia_predita": "Globinas",
+        "ecs_uniprot": [],
+        "genes_kegg": [
+          "xla:397871"
+        ],
+        "vias_kegg": [],
+        "go_componente_celular": [
+          "blood microparticle",
+          "haptoglobin-hemoglobin complex",
+          "hemoglobin complex"
+        ]
+      },
+      "Q8WWM9": {
+        "familia_real": "Globinas",
+        "familia_predita": "Globinas",
+        "ecs_uniprot": [
+          "1.11.1.-",
+          "1.14.12.-",
+          "1.15.1.1",
+          "1.7.-.-"
+        ],
+        "genes_kegg": [
+          "hsa:114757"
+        ],
+        "vias_kegg": [],
+        "go_componente_celular": [
+          "cytoplasm",
+          "cytosol",
+          "nuclear speck",
+          "nucleus"
+        ]
+      },
+      "Q9NPG2": {
+        "familia_real": "Globinas",
+        "familia_predita": "Globinas",
+        "ecs_uniprot": [
+          "1.7.-.-"
+        ],
+        "genes_kegg": [
+          "hsa:58157"
+        ],
+        "vias_kegg": [],
+        "go_componente_celular": [
+          "cytosol",
+          "mitochondrial matrix"
+        ]
+      },
+      "O49340": {
+        "familia_real": "Citocromos P450",
+        "familia_predita": "Citocromos P450",
+        "ecs_uniprot": [
+          "1.14.-.-"
+        ],
+        "genes_kegg": [
+          "ath:AT2G30750"
+        ],
+        "vias_kegg": [
+          {
+            "codigo": "ath00380",
+            "nome": "Tryptophan metabolism"
+          },
+          {
+            "codigo": "ath01100",
+            "nome": "Metabolic pathways"
+          }
+        ],
+        "go_componente_celular": [
+          "catalytic complex",
+          "endoplasmic reticulum lumen",
+          "membrane"
+        ]
+      },
+      "Q96SQ9": {
+        "familia_real": "Citocromos P450",
+        "familia_predita": "Citocromos P450",
+        "ecs_uniprot": [
+          "1.14.14.-",
+          "4.2.1.152",
+          "5.3.99.5"
+        ],
+        "genes_kegg": [
+          "hsa:29785"
+        ],
+        "vias_kegg": [
+          {
+            "codigo": "hsa00830",
+            "nome": "Retinol metabolism"
+          },
+          {
+            "codigo": "hsa00980",
+            "nome": "Metabolism of xenobiotics by cytochrome P450"
+          },
+          {
+            "codigo": "hsa01100",
+            "nome": "Metabolic pathways"
+          }
+        ],
+        "go_componente_celular": [
+          "cytoplasm",
+          "endoplasmic reticulum",
+          "endoplasmic reticulum membrane"
+        ]
+      },
+      "P13107": {
+        "familia_real": "Citocromos P450",
+        "familia_predita": "Citocromos P450",
+        "ecs_uniprot": [
+          "1.14.14.1"
+        ],
+        "genes_kegg": [
+          "rno:286953"
+        ],
+        "vias_kegg": [
+          {
+            "codigo": "rno00140",
+            "nome": "Steroid hormone biosynthesis"
+          },
+          {
+            "codigo": "rno00590",
+            "nome": "Arachidonic acid metabolism"
+          },
+          {
+            "codigo": "rno00830",
+            "nome": "Retinol metabolism"
+          },
+          {
+            "codigo": "rno01100",
+            "nome": "Metabolic pathways"
+          },
+          {
+            "codigo": "rno05207",
+            "nome": "Chemical carcinogenesis - receptor activation"
+          }
+        ],
+        "go_componente_celular": [
+          "cytoplasm",
+          "endoplasmic reticulum membrane"
+        ]
+      },
+      "Q16850": {
+        "familia_real": "Citocromos P450",
+        "familia_predita": "Citocromos P450",
+        "ecs_uniprot": [
+          "1.14.14.154"
+        ],
+        "genes_kegg": [
+          "hsa:1595"
+        ],
+        "vias_kegg": [
+          {
+            "codigo": "hsa00100",
+            "nome": "Steroid biosynthesis"
+          },
+          {
+            "codigo": "hsa01100",
+            "nome": "Metabolic pathways"
+          }
+        ],
+        "go_componente_celular": [
+          "endoplasmic reticulum membrane",
+          "membrane"
+        ]
+      },
+      "Q07973": {
+        "familia_real": "Citocromos P450",
+        "familia_predita": "Citocromos P450",
+        "ecs_uniprot": [
+          "1.14.15.16"
+        ],
+        "genes_kegg": [
+          "hsa:1591"
+        ],
+        "vias_kegg": [
+          {
+            "codigo": "hsa00100",
+            "nome": "Steroid biosynthesis"
+          },
+          {
+            "codigo": "hsa01100",
+            "nome": "Metabolic pathways"
+          },
+          {
+            "codigo": "hsa04928",
+            "nome": "Parathyroid hormone synthesis, secretion and action"
+          },
+          {
+            "codigo": "hsa05206",
+            "nome": "MicroRNAs in cancer"
+          }
+        ],
+        "go_componente_celular": [
+          "mitochondrial inner membrane",
+          "mitochondrion"
+        ]
+      },
+      "P05177": {
+        "familia_real": "Citocromos P450",
+        "familia_predita": "Citocromos P450",
+        "ecs_uniprot": [
+          "1.14.14.1",
+          "4.2.1.152"
+        ],
+        "genes_kegg": [
+          "hsa:1544"
+        ],
+        "vias_kegg": [
+          {
+            "codigo": "hsa00140",
+            "nome": "Steroid hormone biosynthesis"
+          },
+          {
+            "codigo": "hsa00232",
+            "nome": "Caffeine metabolism"
+          },
+          {
+            "codigo": "hsa00380",
+            "nome": "Tryptophan metabolism"
+          },
+          {
+            "codigo": "hsa00591",
+            "nome": "Linoleic acid metabolism"
+          },
+          {
+            "codigo": "hsa00830",
+            "nome": "Retinol metabolism"
+          },
+          {
+            "codigo": "hsa00980",
+            "nome": "Metabolism of xenobiotics by cytochrome P450"
+          },
+          {
+            "codigo": "hsa00982",
+            "nome": "Drug metabolism - cytochrome P450"
+          },
+          {
+            "codigo": "hsa01100",
+            "nome": "Metabolic pathways"
+          },
+          {
+            "codigo": "hsa05204",
+            "nome": "Chemical carcinogenesis - DNA adducts"
+          },
+          {
+            "codigo": "hsa05207",
+            "nome": "Chemical carcinogenesis - receptor activation"
+          },
+          {
+            "codigo": "hsa05208",
+            "nome": "Chemical carcinogenesis - reactive oxygen species"
+          }
+        ],
+        "go_componente_celular": [
+          "endoplasmic reticulum membrane",
+          "intracellular membrane-bounded organelle",
+          "mitochondrion"
+        ]
+      },
+      "Q9NYL5": {
+        "familia_real": "Citocromos P450",
+        "familia_predita": "Citocromos P450",
+        "ecs_uniprot": [
+          "1.14.14.26"
+        ],
+        "genes_kegg": [
+          "hsa:51302"
+        ],
+        "vias_kegg": [
+          {
+            "codigo": "hsa00120",
+            "nome": "Primary bile acid biosynthesis"
+          }
+        ],
+        "go_componente_celular": [
+          "endoplasmic reticulum membrane",
+          "intracellular membrane-bounded organelle"
+        ]
+      },
+      "P15392": {
+        "familia_real": "Citocromos P450",
+        "familia_predita": "Citocromos P450",
+        "ecs_uniprot": [
+          "1.14.14.1"
+        ],
+        "genes_kegg": [
+          "mmu:13086"
+        ],
+        "vias_kegg": [
+          {
+            "codigo": "mmu00830",
+            "nome": "Retinol metabolism"
+          },
+          {
+            "codigo": "mmu01100",
+            "nome": "Metabolic pathways"
+          }
+        ],
+        "go_componente_celular": [
+          "cytoplasm",
+          "cytoplasmic microtubule",
+          "endoplasmic reticulum membrane"
+        ]
+      },
+      "P20853": {
+        "familia_real": "Citocromos P450",
+        "familia_predita": "Citocromos P450",
+        "ecs_uniprot": [
+          "1.14.14.1"
+        ],
+        "genes_kegg": [
+          "hsa:1549"
+        ],
+        "vias_kegg": [
+          {
+            "codigo": "hsa00232",
+            "nome": "Caffeine metabolism"
+          },
+          {
+            "codigo": "hsa00830",
+            "nome": "Retinol metabolism"
+          },
+          {
+            "codigo": "hsa00980",
+            "nome": "Metabolism of xenobiotics by cytochrome P450"
+          },
+          {
+            "codigo": "hsa00982",
+            "nome": "Drug metabolism - cytochrome P450"
+          },
+          {
+            "codigo": "hsa00983",
+            "nome": "Drug metabolism - other enzymes"
+          },
+          {
+            "codigo": "hsa01100",
+            "nome": "Metabolic pathways"
+          },
+          {
+            "codigo": "hsa05204",
+            "nome": "Chemical carcinogenesis - DNA adducts"
+          },
+          {
+            "codigo": "hsa05417",
+            "nome": "Lipid and atherosclerosis"
+          }
+        ],
+        "go_componente_celular": [
+          "cytoplasm",
+          "endoplasmic reticulum membrane"
+        ]
+      },
+      "Q16678": {
+        "familia_real": "Citocromos P450",
+        "familia_predita": "Citocromos P450",
+        "ecs_uniprot": [
+          "1.14.14.1",
+          "4.2.1.152"
+        ],
+        "genes_kegg": [
+          "hsa:1545"
+        ],
+        "vias_kegg": [
+          {
+            "codigo": "hsa00140",
+            "nome": "Steroid hormone biosynthesis"
+          },
+          {
+            "codigo": "hsa00380",
+            "nome": "Tryptophan metabolism"
+          },
+          {
+            "codigo": "hsa00980",
+            "nome": "Metabolism of xenobiotics by cytochrome P450"
+          },
+          {
+            "codigo": "hsa04913",
+            "nome": "Ovarian steroidogenesis"
+          },
+          {
+            "codigo": "hsa05204",
+            "nome": "Chemical carcinogenesis - DNA adducts"
+          },
+          {
+            "codigo": "hsa05206",
+            "nome": "MicroRNAs in cancer"
+          },
+          {
+            "codigo": "hsa05207",
+            "nome": "Chemical carcinogenesis - receptor activation"
+          },
+          {
+            "codigo": "hsa05208",
+            "nome": "Chemical carcinogenesis - reactive oxygen species"
+          }
+        ],
+        "go_componente_celular": [
+          "endoplasmic reticulum membrane",
+          "mitochondrion"
+        ]
+      },
+      "Q8TAV3": {
+        "familia_real": "Citocromos P450",
+        "familia_predita": "Citocromos P450",
+        "ecs_uniprot": [
+          "1.14.14.-"
+        ],
+        "genes_kegg": [
+          "hsa:54905"
+        ],
+        "vias_kegg": [
+          {
+            "codigo": "hsa00830",
+            "nome": "Retinol metabolism"
+          },
+          {
+            "codigo": "hsa01100",
+            "nome": "Metabolic pathways"
+          }
+        ],
+        "go_componente_celular": [
+          "cell surface",
+          "cytoplasm",
+          "endoplasmic reticulum lumen",
+          "endoplasmic reticulum membrane",
+          "plasma membrane"
+        ]
+      },
+      "P10634": {
+        "familia_real": "Citocromos P450",
+        "familia_predita": "Citocromos P450",
+        "ecs_uniprot": [
+          "1.14.14.1"
+        ],
+        "genes_kegg": [
+          "rno:25053"
+        ],
+        "vias_kegg": [
+          {
+            "codigo": "rno00140",
+            "nome": "Steroid hormone biosynthesis"
+          },
+          {
+            "codigo": "rno04726",
+            "nome": "Serotonergic synapse"
+          }
+        ],
+        "go_componente_celular": [
+          "cytoplasm",
+          "endoplasmic reticulum membrane"
+        ]
+      },
+      "Q96D53": {
+        "familia_real": "Quinases",
+        "familia_predita": "Quinases",
+        "ecs_uniprot": [
+          "2.7.-.-"
+        ],
+        "genes_kegg": [
+          "hsa:79934"
+        ],
+        "vias_kegg": [],
+        "go_componente_celular": [
+          "cytosol",
+          "mitochondrial membrane",
+          "mitochondrion",
+          "plasma membrane"
+        ]
+      },
+      "P42681": {
+        "familia_real": "Quinases",
+        "familia_predita": "Quinases",
+        "ecs_uniprot": [
+          "2.7.10.2"
+        ],
+        "genes_kegg": [
+          "hsa:7294"
+        ],
+        "vias_kegg": [
+          {
+            "codigo": "hsa04670",
+            "nome": "Leukocyte transendothelial migration"
+          }
+        ],
+        "go_componente_celular": [
+          "cytoplasm",
+          "cytosol",
+          "nucleolus",
+          "nucleoplasm",
+          "nucleus",
+          "plasma membrane"
+        ]
+      },
+      "Q9BXA7": {
+        "familia_real": "Quinases",
+        "familia_predita": "Quinases",
+        "ecs_uniprot": [
+          "2.7.11.1"
+        ],
+        "genes_kegg": [
+          "hsa:83942"
+        ],
+        "vias_kegg": [],
+        "go_componente_celular": [
+          "acrosomal vesicle",
+          "motile cilium"
+        ]
+      },
+      "Q7Z7A4": {
+        "familia_real": "Quinases",
+        "familia_predita": "Quinases",
+        "ecs_uniprot": [],
+        "genes_kegg": [
+          "hsa:54899"
+        ],
+        "vias_kegg": [],
+        "go_componente_celular": [
+          "cytoplasm",
+          "cytosol",
+          "nucleus",
+          "plasma membrane"
+        ]
+      },
+      "Q8TAS1": {
+        "familia_real": "Quinases",
+        "familia_predita": "Quinases",
+        "ecs_uniprot": [
+          "2.7.11.1"
+        ],
+        "genes_kegg": [
+          "hsa:127933"
+        ],
+        "vias_kegg": [],
+        "go_componente_celular": [
+          "axon",
+          "dendrite cytoplasm",
+          "neuronal ribonucleoprotein granule",
+          "nucleoplasm",
+          "nucleus"
+        ]
+      },
+      "P15735": {
+        "familia_real": "Quinases",
+        "familia_predita": "Quinases",
+        "ecs_uniprot": [
+          "2.7.11.19"
+        ],
+        "genes_kegg": [
+          "hsa:5261"
+        ],
+        "vias_kegg": [
+          {
+            "codigo": "hsa04020",
+            "nome": "Calcium signaling pathway"
+          },
+          {
+            "codigo": "hsa04910",
+            "nome": "Insulin signaling pathway"
+          },
+          {
+            "codigo": "hsa04922",
+            "nome": "Glucagon signaling pathway"
+          }
+        ],
+        "go_componente_celular": [
+          "cytoplasm",
+          "cytosol",
+          "phosphorylase kinase complex"
+        ]
+      },
+      "Q96GD4": {
+        "familia_real": "Quinases",
+        "familia_predita": "Quinases",
+        "ecs_uniprot": [
+          "2.7.11.1"
+        ],
+        "genes_kegg": [
+          "hsa:9212"
+        ],
+        "vias_kegg": [
+          {
+            "codigo": "hsa03083",
+            "nome": "Polycomb repressive complex"
+          },
+          {
+            "codigo": "hsa04110",
+            "nome": "Cell cycle"
+          }
+        ],
+        "go_componente_celular": [
+          "centrosome",
+          "chromatin",
+          "chromosome",
+          "chromosome passenger complex",
+          "condensed chromosome, centromeric region",
+          "cytosol",
+          "kinetochore",
+          "microtubule cytoskeleton",
+          "midbody",
+          "nucleoplasm",
+          "nucleus",
+          "spindle",
+          "spindle microtubule",
+          "spindle midzone",
+          "spindle pole"
+        ]
+      },
+      "Q86UX6": {
+        "familia_real": "Quinases",
+        "familia_predita": "Quinases",
+        "ecs_uniprot": [
+          "2.7.11.1"
+        ],
+        "genes_kegg": [
+          "hsa:282974"
+        ],
+        "vias_kegg": [],
+        "go_componente_celular": []
+      },
+      "Q96PF2": {
+        "familia_real": "Quinases",
+        "familia_predita": "Quinases",
+        "ecs_uniprot": [
+          "2.7.11.1"
+        ],
+        "genes_kegg": [
+          "hsa:23617"
+        ],
+        "vias_kegg": [],
+        "go_componente_celular": [
+          "acrosomal vesicle",
+          "centriole",
+          "cytoplasm",
+          "nucleus"
+        ]
+      },
+      "Q9Y572": {
+        "familia_real": "Quinases",
+        "familia_predita": "Quinases",
+        "ecs_uniprot": [
+          "2.7.11.1"
+        ],
+        "genes_kegg": [
+          "hsa:11035"
+        ],
+        "vias_kegg": [
+          {
+            "codigo": "hsa04217",
+            "nome": "Necroptosis"
+          },
+          {
+            "codigo": "hsa04621",
+            "nome": "NOD-like receptor signaling pathway"
+          },
+          {
+            "codigo": "hsa04623",
+            "nome": "Cytosolic DNA-sensing pathway"
+          },
+          {
+            "codigo": "hsa04668",
+            "nome": "TNF signaling pathway"
+          },
+          {
+            "codigo": "hsa05132",
+            "nome": "Salmonella infection"
+          }
+        ],
+        "go_componente_celular": [
+          "cytoplasm",
+          "cytosol",
+          "nucleus",
+          "protein-containing complex",
+          "ripoptosome"
+        ]
+      },
+      "O43353": {
+        "familia_real": "Quinases",
+        "familia_predita": "Quinases",
+        "ecs_uniprot": [
+          "2.7.10.2",
+          "2.7.11.1"
+        ],
+        "genes_kegg": [
+          "hsa:8767"
+        ],
+        "vias_kegg": [
+          {
+            "codigo": "hsa04621",
+            "nome": "NOD-like receptor signaling pathway"
+          },
+          {
+            "codigo": "hsa04722",
+            "nome": "Neurotrophin signaling pathway"
+          },
+          {
+            "codigo": "hsa05131",
+            "nome": "Shigellosis"
+          },
+          {
+            "codigo": "hsa05132",
+            "nome": "Salmonella infection"
+          },
+          {
+            "codigo": "hsa05152",
+            "nome": "Tuberculosis"
+          }
+        ],
+        "go_componente_celular": [
+          "cytoplasm",
+          "cytoskeleton",
+          "cytosol",
+          "endoplasmic reticulum",
+          "plasma membrane",
+          "protein-containing complex",
+          "vesicle"
+        ]
+      },
+      "Q8TDR2": {
+        "familia_real": "Quinases",
+        "familia_predita": "Quinases",
+        "ecs_uniprot": [
+          "2.7.11.1"
+        ],
+        "genes_kegg": [
+          "hsa:140901"
+        ],
+        "vias_kegg": [],
+        "go_componente_celular": [
+          "cytoplasm",
+          "nucleolus",
+          "nucleoplasm",
+          "nucleus"
+        ]
+      },
+      "Q96KX0": {
+        "familia_real": "Lisozimas",
+        "familia_predita": "Lisozimas",
+        "ecs_uniprot": [],
+        "genes_kegg": [
+          "hsa:131375"
+        ],
+        "vias_kegg": [],
+        "go_componente_celular": [
+          "acrosomal vesicle",
+          "extracellular region",
+          "nucleus",
+          "sperm flagellum"
+        ]
+      },
+      "P00709": {
+        "familia_real": "Lisozimas",
+        "familia_predita": "Lisozimas",
+        "ecs_uniprot": [],
+        "genes_kegg": [
+          "hsa:3906"
+        ],
+        "vias_kegg": [
+          {
+            "codigo": "hsa00052",
+            "nome": "Galactose metabolism"
+          },
+          {
+            "codigo": "hsa01100",
+            "nome": "Metabolic pathways"
+          },
+          {
+            "codigo": "hsa04900",
+            "nome": "Neuroendocrine signaling pathway of hypothalamus-pituitary axis"
+          }
+        ],
+        "go_componente_celular": [
+          "Golgi lumen",
+          "Golgi membrane",
+          "extracellular region"
+        ]
+      },
+      "P04421": {
+        "familia_real": "Lisozimas",
+        "familia_predita": "Lisozimas",
+        "ecs_uniprot": [
+          "3.2.1.17"
+        ],
+        "genes_kegg": [
+          "bta:280849",
+          "bta:281289",
+          "bta:781349"
+        ],
+        "vias_kegg": [
+          {
+            "codigo": "bta04145",
+            "nome": "Phagocytosis"
+          },
+          {
+            "codigo": "bta04970",
+            "nome": "Salivary secretion"
+          }
+        ],
+        "go_componente_celular": [
+          "extracellular region"
+        ]
+      },
+      "P20331": {
+        "familia_real": "Lisozimas",
+        "familia_predita": "Lisozimas",
+        "ecs_uniprot": [
+          "3.5.1.28"
+        ],
+        "genes_kegg": [
+          "vg:927411"
+        ],
+        "vias_kegg": [],
+        "go_componente_celular": [
+          "host cell cytoplasm"
+        ]
+      },
+      "P00702": {
+        "familia_real": "Lisozimas",
+        "familia_predita": "Lisozimas",
+        "ecs_uniprot": [
+          "3.2.1.17"
+        ],
+        "genes_kegg": [],
+        "vias_kegg": [],
+        "go_componente_celular": [
+          "cytoplasm",
+          "extracellular region"
+        ]
+      },
+      "Q06284": {
+        "familia_real": "Lisozimas",
+        "familia_predita": "Lisozimas",
+        "ecs_uniprot": [
+          "3.2.1.17"
+        ],
+        "genes_kegg": [
+          "bta:281289"
+        ],
+        "vias_kegg": [
+          {
+            "codigo": "bta04145",
+            "nome": "Phagocytosis"
+          },
+          {
+            "codigo": "bta04970",
+            "nome": "Salivary secretion"
+          }
+        ],
+        "go_componente_celular": [
+          "extracellular region"
+        ]
+      },
+      "B3A003": {
+        "familia_real": "Lisozimas",
+        "familia_predita": "Lisozimas",
+        "ecs_uniprot": [
+          "3.2.1.17"
+        ],
+        "genes_kegg": [],
+        "vias_kegg": [],
+        "go_componente_celular": [
+          "extracellular region"
+        ]
+      },
+      "P00720": {
+        "familia_real": "Lisozimas",
+        "familia_predita": "Globinas",
+        "ecs_uniprot": [
+          "3.2.1.17"
+        ],
+        "genes_kegg": [
+          "vg:1258585"
+        ],
+        "vias_kegg": [],
+        "go_componente_celular": [
+          "host cell cytoplasm"
+        ]
+      },
+      "P00708": {
+        "familia_real": "Lisozimas",
+        "familia_predita": "Lisozimas",
+        "ecs_uniprot": [
+          "3.2.1.17"
+        ],
+        "genes_kegg": [],
+        "vias_kegg": [],
+        "go_componente_celular": [
+          "extracellular region"
+        ]
+      },
+      "Q06285": {
+        "familia_real": "Lisozimas",
+        "familia_predita": "Lisozimas",
+        "ecs_uniprot": [
+          "3.2.1.17"
+        ],
+        "genes_kegg": [],
+        "vias_kegg": [],
+        "go_componente_celular": [
+          "extracellular region"
+        ]
+      },
+      "P17897": {
+        "familia_real": "Lisozimas",
+        "familia_predita": "Lisozimas",
+        "ecs_uniprot": [
+          "3.2.1.17"
+        ],
+        "genes_kegg": [
+          "mmu:17110"
+        ],
+        "vias_kegg": [
+          {
+            "codigo": "mmu04145",
+            "nome": "Phagocytosis"
+          },
+          {
+            "codigo": "mmu04970",
+            "nome": "Salivary secretion"
+          }
+        ],
+        "go_componente_celular": [
+          "Golgi apparatus",
+          "Golgi cis cisterna",
+          "Golgi stack",
+          "endoplasmic reticulum lumen",
+          "extracellular region",
+          "microvillus",
+          "rough endoplasmic reticulum lumen",
+          "secretory granule",
+          "trans-Golgi network transport vesicle"
+        ]
+      },
+      "O75951": {
+        "familia_real": "Lisozimas",
+        "familia_predita": "Lisozimas",
+        "ecs_uniprot": [
+          "3.2.1.17"
+        ],
+        "genes_kegg": [
+          "hsa:57151"
+        ],
+        "vias_kegg": [],
+        "go_componente_celular": [
+          "acrosomal vesicle",
+          "cell surface",
+          "extracellular region",
+          "sperm flagellum",
+          "sperm midpiece",
+          "sperm plasma membrane"
+        ]
+      }
+    }
+  },
+  "tempo_total_s": 355.3,
+  "tempo_partes2e3_reexecucao_s": 116.2,
+  "nota_reexecucao": "Partes 2/3 reexecutadas após corrigir o nome do campo de referências cruzadas do JSON do UniProt (uniProtKBCrossReferences); a Parte 1 (embeddings e métricas) é a da execução completa original."
+}

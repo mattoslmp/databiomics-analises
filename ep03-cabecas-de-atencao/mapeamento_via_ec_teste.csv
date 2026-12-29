@@ -1,0 +1,49 @@
+acessao_uniprot,familia_real,familia_predita,ecs_uniprot,genes_kegg,vias_kegg
+P01959,Globinas,Globinas,,eai:106836157,eai05143 African trypanosomiasis; eai05144 Malaria
+Q921A4,Globinas,Globinas,1.11.1.-; 1.14.12.-; 1.15.1.1; 1.7.-.-,rno:170520,
+P01942,Globinas,Globinas,,,
+P02088,Globinas,Globinas,,mmu:100503605; mmu:101488143,mmu05143 African trypanosomiasis; mmu05144 Malaria
+Q22663,Globinas,Globinas,,cel:CELE_T22C1.2,
+O04986,Globinas,Globinas,1.7.2.-,dosa:Os03g0233900; osa:4332166,
+P02077,Globinas,Globinas,,chx:102175876,chx05143 African trypanosomiasis; chx05144 Malaria
+Q90486,Globinas,Globinas,,dre:30216; dre:504174,
+P06636,Globinas,Globinas,,,
+P02133,Globinas,Globinas,,xla:397871,
+Q8WWM9,Globinas,Globinas,1.11.1.-; 1.14.12.-; 1.15.1.1; 1.7.-.-,hsa:114757,
+Q9NPG2,Globinas,Globinas,1.7.-.-,hsa:58157,
+O49340,Citocromos P450,Citocromos P450,1.14.-.-,ath:AT2G30750,ath00380 Tryptophan metabolism; ath01100 Metabolic pathways
+Q96SQ9,Citocromos P450,Citocromos P450,1.14.14.-; 4.2.1.152; 5.3.99.5,hsa:29785,hsa00830 Retinol metabolism; hsa00980 Metabolism of xenobiotics by cytochrome P450; hsa01100 Metabolic pathways
+P13107,Citocromos P450,Citocromos P450,1.14.14.1,rno:286953,rno00140 Steroid hormone biosynthesis; rno00590 Arachidonic acid metabolism; rno00830 Retinol metabolism; rno01100 Metabolic pathways; rno05207 Chemical carcinogenesis - receptor activation
+Q16850,Citocromos P450,Citocromos P450,1.14.14.154,hsa:1595,hsa00100 Steroid biosynthesis; hsa01100 Metabolic pathways
+Q07973,Citocromos P450,Citocromos P450,1.14.15.16,hsa:1591,"hsa00100 Steroid biosynthesis; hsa01100 Metabolic pathways; hsa04928 Parathyroid hormone synthesis, secretion and action; hsa05206 MicroRNAs in cancer"
+P05177,Citocromos P450,Citocromos P450,1.14.14.1; 4.2.1.152,hsa:1544,hsa00140 Steroid hormone biosynthesis; hsa00232 Caffeine metabolism; hsa00380 Tryptophan metabolism; hsa00591 Linoleic acid metabolism; hsa00830 Retinol metabolism; hsa00980 Metabolism of xenobiotics by cytochrome P450; hsa00982 Drug metabolism - cytochrome P450; hsa01100 Metabolic pathways; hsa05204 Chemical carcinogenesis - DNA adducts; hsa05207 Chemical carcinogenesis - receptor activation; hsa05208 Chemical carcinogenesis - reactive oxygen species
+Q9NYL5,Citocromos P450,Citocromos P450,1.14.14.26,hsa:51302,hsa00120 Primary bile acid biosynthesis
+P15392,Citocromos P450,Citocromos P450,1.14.14.1,mmu:13086,mmu00830 Retinol metabolism; mmu01100 Metabolic pathways
+P20853,Citocromos P450,Citocromos P450,1.14.14.1,hsa:1549,hsa00232 Caffeine metabolism; hsa00830 Retinol metabolism; hsa00980 Metabolism of xenobiotics by cytochrome P450; hsa00982 Drug metabolism - cytochrome P450; hsa00983 Drug metabolism - other enzymes; hsa01100 Metabolic pathways; hsa05204 Chemical carcinogenesis - DNA adducts; hsa05417 Lipid and atherosclerosis
+Q16678,Citocromos P450,Citocromos P450,1.14.14.1; 4.2.1.152,hsa:1545,hsa00140 Steroid hormone biosynthesis; hsa00380 Tryptophan metabolism; hsa00980 Metabolism of xenobiotics by cytochrome P450; hsa04913 Ovarian steroidogenesis; hsa05204 Chemical carcinogenesis - DNA adducts; hsa05206 MicroRNAs in cancer; hsa05207 Chemical carcinogenesis - receptor activation; hsa05208 Chemical carcinogenesis - reactive oxygen species
+Q8TAV3,Citocromos P450,Citocromos P450,1.14.14.-,hsa:54905,hsa00830 Retinol metabolism; hsa01100 Metabolic pathways
+P10634,Citocromos P450,Citocromos P450,1.14.14.1,rno:25053,rno00140 Steroid hormone biosynthesis; rno04726 Serotonergic synapse
+Q96D53,Quinases,Quinases,2.7.-.-,hsa:79934,
+P42681,Quinases,Quinases,2.7.10.2,hsa:7294,hsa04670 Leukocyte transendothelial migration
+Q9BXA7,Quinases,Quinases,2.7.11.1,hsa:83942,
+Q7Z7A4,Quinases,Quinases,,hsa:54899,
+Q8TAS1,Quinases,Quinases,2.7.11.1,hsa:127933,
+P15735,Quinases,Quinases,2.7.11.19,hsa:5261,hsa04020 Calcium signaling pathway; hsa04910 Insulin signaling pathway; hsa04922 Glucagon signaling pathway
+Q96GD4,Quinases,Quinases,2.7.11.1,hsa:9212,hsa03083 Polycomb repressive complex; hsa04110 Cell cycle
+Q86UX6,Quinases,Quinases,2.7.11.1,hsa:282974,
+Q96PF2,Quinases,Quinases,2.7.11.1,hsa:23617,
+Q9Y572,Quinases,Quinases,2.7.11.1,hsa:11035,hsa04217 Necroptosis; hsa04621 NOD-like receptor signaling pathway; hsa04623 Cytosolic DNA-sensing pathway; hsa04668 TNF signaling pathway; hsa05132 Salmonella infection
+O43353,Quinases,Quinases,2.7.10.2; 2.7.11.1,hsa:8767,hsa04621 NOD-like receptor signaling pathway; hsa04722 Neurotrophin signaling pathway; hsa05131 Shigellosis; hsa05132 Salmonella infection; hsa05152 Tuberculosis
+Q8TDR2,Quinases,Quinases,2.7.11.1,hsa:140901,
+Q96KX0,Lisozimas,Lisozimas,,hsa:131375,
+P00709,Lisozimas,Lisozimas,,hsa:3906,hsa00052 Galactose metabolism; hsa01100 Metabolic pathways; hsa04900 Neuroendocrine signaling pathway of hypothalamus-pituitary axis
+P04421,Lisozimas,Lisozimas,3.2.1.17,bta:280849; bta:281289; bta:781349,bta04145 Phagocytosis; bta04970 Salivary secretion
+P20331,Lisozimas,Lisozimas,3.5.1.28,vg:927411,
+P00702,Lisozimas,Lisozimas,3.2.1.17,,
+Q06284,Lisozimas,Lisozimas,3.2.1.17,bta:281289,bta04145 Phagocytosis; bta04970 Salivary secretion
+B3A003,Lisozimas,Lisozimas,3.2.1.17,,
+P00720,Lisozimas,Globinas,3.2.1.17,vg:1258585,
+P00708,Lisozimas,Lisozimas,3.2.1.17,,
+Q06285,Lisozimas,Lisozimas,3.2.1.17,,
+P17897,Lisozimas,Lisozimas,3.2.1.17,mmu:17110,mmu04145 Phagocytosis; mmu04970 Salivary secretion
+O75951,Lisozimas,Lisozimas,3.2.1.17,hsa:57151,

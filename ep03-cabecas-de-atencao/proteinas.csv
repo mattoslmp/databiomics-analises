@@ -1,0 +1,161 @@
+acessao_uniprot,familia,comprimento_aa,conjunto
+P01959,Globinas,142,teste
+Q921A4,Globinas,190,teste
+P01942,Globinas,142,teste
+Q7M2Y5,Globinas,147,treino
+P69892,Globinas,147,treino
+P02088,Globinas,147,teste
+Q22663,Globinas,183,teste
+O04986,Globinas,166,teste
+P02077,Globinas,145,teste
+P69905,Globinas,142,treino
+P01994,Globinas,142,treino
+P63107,Globinas,142,treino
+P68056,Globinas,142,treino
+P01958,Globinas,142,treino
+Q90486,Globinas,148,teste
+P06636,Globinas,142,teste
+Q9ER97,Globinas,151,treino
+P02133,Globinas,147,teste
+Q1AGS4,Globinas,143,treino
+P60529,Globinas,141,treino
+P02112,Globinas,147,treino
+O42425,Globinas,143,treino
+P02141,Globinas,148,treino
+O93348,Globinas,147,treino
+P02089,Globinas,147,treino
+P02132,Globinas,146,treino
+P04247,Globinas,154,treino
+Q8WWM9,Globinas,190,teste
+P02070,Globinas,145,treino
+P68049,Globinas,147,treino
+P02075,Globinas,145,treino
+Q8UUR3,Globinas,174,treino
+P63109,Globinas,142,treino
+P02104,Globinas,147,treino
+P18984,Globinas,146,treino
+P68871,Globinas,147,treino
+P04244,Globinas,147,treino
+P18970,Globinas,142,treino
+Q9NPG2,Globinas,151,teste
+P02072,Globinas,145,treino
+P00186,Citocromos P450,513,treino
+P24462,Citocromos P450,503,treino
+O49340,Citocromos P450,497,teste
+Q6V0L0,Citocromos P450,522,treino
+Q64481,Citocromos P450,504,treino
+Q96SQ9,Citocromos P450,504,teste
+E9Q816,Citocromos P450,493,treino
+P13107,Citocromos P450,491,teste
+Q9SRQ1,Citocromos P450,511,treino
+Q16850,Citocromos P450,509,teste
+P24557,Citocromos P450,533,treino
+Q16696,Citocromos P450,494,treino
+P13584,Citocromos P450,511,treino
+P08684,Citocromos P450,503,treino
+Q4G0S4,Citocromos P450,542,treino
+P51538,Citocromos P450,503,treino
+Q07973,Citocromos P450,514,teste
+P05177,Citocromos P450,516,teste
+P05181,Citocromos P450,493,treino
+Q64680,Citocromos P450,500,treino
+P10635,Citocromos P450,497,treino
+P12791,Citocromos P450,500,treino
+Q9NYL5,Citocromos P450,469,teste
+P33260,Citocromos P450,490,treino
+P15392,Citocromos P450,494,teste
+A2A974,Citocromos P450,508,treino
+P20853,Citocromos P450,494,teste
+O43174,Citocromos P450,497,treino
+P20815,Citocromos P450,502,treino
+Q16678,Citocromos P450,543,teste
+P12790,Citocromos P450,491,treino
+P11511,Citocromos P450,503,treino
+P00184,Citocromos P450,524,treino
+P12939,Citocromos P450,504,treino
+Q8TAV3,Citocromos P450,490,teste
+P00176,Citocromos P450,491,treino
+P33274,Citocromos P450,524,treino
+P11712,Citocromos P450,490,treino
+Q9V3S0,Citocromos P450,556,treino
+P10634,Citocromos P450,500,teste
+Q9Y2H1,Quinases,464,treino
+Q96D53,Quinases,544,teste
+O75716,Quinases,305,treino
+P42681,Quinases,527,teste
+Q96BR1,Quinases,496,treino
+Q8IY84,Quinases,436,treino
+P12931,Quinases,536,treino
+Q9BXA7,Quinases,367,teste
+P06239,Quinases,509,treino
+Q9BUB5,Quinases,465,treino
+Q7Z7A4,Quinases,578,teste
+Q8NCB2,Quinases,501,treino
+Q08881,Quinases,620,treino
+Q9H5K3,Quinases,350,treino
+Q8TAS1,Quinases,419,teste
+P15735,Quinases,406,teste
+P11801,Quinases,424,treino
+Q96GD4,Quinases,344,teste
+P42685,Quinases,505,treino
+P00540,Quinases,346,treino
+Q86UX6,Quinases,486,teste
+Q9HBY8,Quinases,367,treino
+Q9H1R3,Quinases,596,treino
+Q9BQI3,Quinases,630,treino
+Q96PF2,Quinases,358,teste
+Q8NI60,Quinases,647,treino
+Q9Y572,Quinases,518,teste
+Q9BRS2,Quinases,568,treino
+Q8N2I9,Quinases,435,treino
+O43353,Quinases,540,teste
+Q96QS6,Quinases,385,treino
+P53667,Quinases,647,treino
+Q99640,Quinases,499,treino
+O14730,Quinases,519,treino
+Q8TDR2,Quinases,534,teste
+Q9UQB9,Quinases,309,treino
+P0C1S8,Quinases,567,treino
+Q9BVS4,Quinases,552,treino
+O14965,Quinases,403,treino
+P0C264,Quinases,359,treino
+P78285,Lisozimas,165,treino
+O76357,Lisozimas,139,treino
+O76358,Lisozimas,139,treino
+Q96KX0,Lisozimas,146,teste
+P00709,Lisozimas,142,teste
+P04421,Lisozimas,147,teste
+P9WK41,Lisozimas,197,treino
+P20331,Lisozimas,151,teste
+P00703,Lisozimas,147,treino
+P00702,Lisozimas,147,teste
+Q06284,Lisozimas,147,teste
+P37159,Lisozimas,140,treino
+P85045,Lisozimas,146,treino
+P11941,Lisozimas,144,treino
+B3A003,Lisozimas,187,teste
+G3XDT7,Lisozimas,147,treino
+P00720,Lisozimas,164,teste
+Q20967,Lisozimas,215,treino
+P00707,Lisozimas,129,treino
+P00708,Lisozimas,127,teste
+P61626,Lisozimas,148,treino
+P61629,Lisozimas,148,treino
+P79268,Lisozimas,148,treino
+Q29RT1,Lisozimas,148,treino
+Q06285,Lisozimas,147,teste
+Q1XG90,Lisozimas,135,treino
+P79158,Lisozimas,148,treino
+P17897,Lisozimas,148,teste
+Q27996,Lisozimas,147,treino
+P30201,Lisozimas,148,treino
+Q06283,Lisozimas,147,treino
+P0AD59,Lisozimas,157,treino
+O75951,Lisozimas,148,teste
+P67980,Lisozimas,148,treino
+P00700,Lisozimas,129,treino
+P83972,Lisozimas,140,treino
+P24533,Lisozimas,129,treino
+Q8IXA5,Lisozimas,215,treino
+C1IIX1,Lisozimas,158,treino
+P00699,Lisozimas,129,treino
