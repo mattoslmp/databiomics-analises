@@ -24,7 +24,13 @@ pela cadeia da artemisinina: acha os compostos amorfa-4,11-dieno (C16028)
 e ácido artemisínico (C20309), segue os links oficiais para as enzimas e
 reações de cada um e lê o nome oficial de cada enzima.
 
-## Resultados (execução de 2026-12-28 — `resultados_ep2.json`)
+## Resultados esperados (execução de referência de 2026-12-28 — `resultados_ep2.json`)
+
+> **Verificação de reprodução (2026-12-29):** o retreino a partir de
+> `embeddings.npz` + `proteinas.csv`, seguindo o método do script
+> (StandardScaler ajustado no treino, divisão pela coluna "conjunto",
+> semente 42), reproduziu exatamente os números abaixo: logreg 97,9%,
+> centróide 97,9%, baseline 54,2% e PCA 26,8% + 23,3% = 50,2%.
 
 - Regressão logística no teste: **97,9% de acurácia (47 de 48 proteínas)**
   — o acaso com 4 famílias seria 25%. Centróide mais próximo: 97,9%.
@@ -63,6 +69,11 @@ pré-treino do ESM2 pode tê-las visto, e não afirmamos o contrário.
 | `predicoes.csv` | Família real × predita no teste (os 2 métodos) |
 | `embeddings.npz` | Os vetores ESM2 brutos (160 × 480) |
 | `pca_coordenadas.csv` + `mapa_embeddings_pca.png` | O mapa 2D dos embeddings |
+| `render_rfdiffusion.py` | O código PyMOL do clipe da proteína desenhada pela IA girando (**PDB 8SK7**, RFdiffusion — Watson et al., *Nature* 2023) |
+| `render_pdb_ep2.py` / `render_hb.py` | Os códigos PyMOL dos renders das demais estruturas do episódio (Top7, anticorpo, insulina, hemoglobina) |
+| `pdb/` | As estruturas oficiais usadas nos renders (1A3N, 1IGT, 1QYS, 4INS, 8SK7) |
+| `fontes-ia-dois-lados-ep2-proteinas.md` | O dossiê/fontes completo do episódio (Urbina et al. 2022, RFdiffusion, ESM2) |
+| `requirements.txt` | Versões do ambiente |
 
 ## Como rodar
 

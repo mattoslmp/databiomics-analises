@@ -29,7 +29,14 @@ anotação inteira, em três partes:
 3. **Termos GO / localização celular** — concordância dos termos GO de
    componente celular do UniProt dentro de cada família predita.
 
-## Resultados (execução — `resultados_ep3_anotacao.json`)
+## Resultados esperados (execução de referência — `resultados_ep3_anotacao.json`)
+
+> **Verificação de reprodução (2026-12-29):** `atencao_cabeca.py` foi
+> executado de novo e gerou um `resultados_ep3.json` **idêntico** ao desta
+> pasta (matriz da conta à mão e a varredura das 240 cabeças, L12H14 =
+> 85,1%). Os CSVs foram recontados: família 47/48 (97,9%), EC 37/48,
+> KEGG 24/48, ambos 20/48 e concordância GO-CC 72,3% (34/47) — tudo
+> confere com os JSONs.
 
 - **Família:** **97,9% (47/48)** no teste — igual ao Ep. 2, com a conta
   refeita (a base de acessões saiu idêntica à do Ep. 2). Baseline só
@@ -56,6 +63,9 @@ anotação inteira, em três partes:
 | `mapeamento_via_ec_teste.csv` | ECs e vias KEGG por proteína do teste |
 | `go_localizacao_teste.csv` | Termos GO de componente celular por proteína |
 | `pca_coordenadas.csv` | Coordenadas do mapa de embeddings (PCA) |
+| `prep_assets_ep3.py` | Prepara os assets visuais do episódio: prints e o render 3D (matplotlib) da ubiquitina 1UBQ |
+| `roteiro-arquiteturas-ep3-v6-FINAL.md` | O roteiro final do episódio publicado (v6) |
+| `requirements.txt` | Versões do ambiente |
 
 ## Como rodar
 

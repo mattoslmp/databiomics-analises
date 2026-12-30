@@ -1,0 +1,2 @@
+# Renderizacao das proteinas: PyMOL open-source (pip install pymol-open-source) rodado com xvfb-run + ffmpeg p/ montar os clipes.
+# Estruturas: arquivos oficiais do RCSB PDB, copiados nesta pasta.

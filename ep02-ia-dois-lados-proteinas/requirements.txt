@@ -1,0 +1,6 @@
+torch==2.16.0+cpu
+transformers==5.27.1
+scikit-learn==1.10.0
+numpy==2.5.5
+matplotlib==3.11.2
+# renderizacao (pasta pdb/ + render_*.py): PyMOL open-source + xvfb + ffmpeg

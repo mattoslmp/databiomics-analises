@@ -1,0 +1,4 @@
+R 4.3.3 (2024-02-29)
+Bioconductor: GEOquery, limma, Biobase
+CRAN: ggplot2, pheatmap
+Instalacao: BiocManager::install(c("GEOquery","limma")) ; install.packages(c("ggplot2","pheatmap"))

@@ -1,0 +1,31 @@
+ETAPA 1B — LOG DE EXECUÇÃO REAL (2026-12-28)
+Ambiente: venv /tmp/iavenv (onnxruntime 1.32.0, rasterio 1.5.2, numpy, Pillow)
+
+DEMO 1 — detector_yolo.py (YOLO11n ONNX, pesos COCO, Ultralytics v8.3.0)
+Imagem principal: aerea_estacionamento.jpg — foto aérea de estacionamento em
+Groß-Gerau, Alemanha (Wikimedia Commons, "Parking lot, Gross-Gerau (P1090665).jpg",
+CC BY-SA 4.0, 2304x1444 px na cópia de trabalho).
+- Quadro inteiro (letterbox 1280): apenas 9 carros.
+- Varredura em blocos de 900 px (técnica padrão p/ imagem aérea):
+  111 detecções = 107 car + 3 truck + 1 bus | confiança média 0,354 |
+  tempo total da varredura 5,91 s.
+Saídas: print_detector_estacionamento.jpg, print_detector_estacionamento_zoom.jpg,
+resultados_detector_estacionamento.json.
+Imagem descartada: intercâmbio Ontário 401/403/410 (CC BY 4.0) — veículos pequenos
+demais na altitude da foto (8 carros em blocos; 0 no quadro inteiro).
+
+DEMO 2 — ndvi_sentinel2.py (NDVI real, Sentinel-2 L2A, ESA/Copernicus via
+Microsoft Planetary Computer)
+Cena: S2C_MSIL2A_20250720T142101_R010_T20MRS_20250720T173918
+Data: 2025-07-20 | nuvens 0,0% | recorte: Apuí/AM (BR-230, Transamazônica)
+Janela analisada: 2200x2200 px a 10 m = 22x22 km = 48.400 ha (100% válidos)
+NDVI médio: 0,476
+- Vegetação densa (NDVI > 0,45): 3.642.272 px = 75,3% = 36.423 ha
+- Vegetação rala/pastagem (0,20-0,45): 1.155.216 px = 23,9% = 11.552 ha
+- Solo exposto/água (NDVI <= 0,20): 42.512 px = 0,9% = 425 ha
+- Área já aberta (rala + solo): 11.977 ha = 24,8% da janela
+Saídas: print_satelite_rgb.png, print_satelite_falsacor.png, print_ndvi_mapa.png,
+print_ndvi_classes.png, resultados_ndvi.json.
+Nota de método: a sub-janela foi escolhida por varredura automática dentro do
+recorte como a de maior fração aberta com 55-92% de floresta densa (fronteira
+floresta x abertura visível na mesma tela); offsets registrados no script.

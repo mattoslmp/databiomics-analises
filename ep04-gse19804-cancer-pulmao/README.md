@@ -20,11 +20,22 @@ completo: PCA → heatmap → **limma com modelo pareado** (tumor − normal da
 mesma paciente). Corte declarado de antemão: FDR (Benjamini-Hochberg)
 < 0,05 **e** |logFC| ≥ 1.
 
-## Resultado em destaque
+## Resultados esperados
 
-- **1.960 conjuntos de sondas** diferencialmente expressos no corte.
-- O **EGFR** aparece entre os sinais (logFC 1,09; FDR 4,3×10⁻⁸) — o gene
-  cuja frequência de mutações nesses tumores é tema do episódio.
+- **1.960 conjuntos de sondas** diferencialmente expressos no corte —
+  **591 sobem** (up) e **1.369 descem** (down), de 54.675 sondas.
+- O **EGFR** aparece entre os sinais: melhor sonda **201984_s_at**,
+  logFC **1,09**, FDR **4,3×10⁻⁸** — o gene cuja frequência de mutações
+  nesses tumores é tema do episódio.
+- A PCA separa tumor de normal já nos dois primeiros componentes
+  (20% + 16,4% da variância).
+
+> **Verificação (2026-12-29):** a contagem foi refeita direto em
+> `toptable-limma-pareado.csv` (a tabela completa de saída, incluída
+> nesta pasta junto com `analise-log.txt`): 1.960 no corte, 591 up /
+> 1.369 down, e a sonda do EGFR confere (logFC 1,091; FDR 4,3×10⁻⁸).
+> Versões do ambiente em `requirements-r.txt`; o dossiê da revisão está
+> em `checagem-chatgpt-ep4-gse19804.md`.
 
 ## Como rodar
 

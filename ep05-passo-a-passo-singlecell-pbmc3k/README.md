@@ -26,7 +26,7 @@ DOI 10.1038/s41598-019-41695-z) → **UMAP** (McInnes et al., 2018 —
 arXiv:1802.03426) → marcadores de Wilcoxon → anotação por marcadores
 canônicos. Semente fixa (0): os números se repetem.
 
-## Resultado em destaque
+## Resultados esperados
 
 - Do QC sobraram **2.638 células** (62 removidas).
 - **7 clusters**; anotados: T CD4 **1.164 (44,1%)**, monócitos CD14 457,
@@ -42,11 +42,13 @@ canônicos. Semente fixa (0): os números se repetem.
 ## Como rodar
 
 ```bash
-pip install scanpy leidenalg
+pip install -r requirements.txt
 python analise_pbmc3k.py
 ```
 
 Os dados são públicos e baixados pelo próprio código, direto da 10x.
+O dossiê/fontes do episódio está em
+`fontes-passo-a-passo-ep5-singlecell.md`.
 
 © Databiomics — Leandro de Mattos Pereira, PhD em Biologia Computacional e
 Sistemas. Reuso com autorização e citação do vídeo e do canal de origem:

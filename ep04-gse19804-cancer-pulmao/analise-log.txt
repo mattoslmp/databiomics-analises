@@ -1,0 +1,36 @@
+== Download GSE19804 via GEOquery ==
+Plataforma: GPL570 
+Dimensoes da matriz: 54675 conjuntos de sondas x 120 amostras
+Amostras por tipo:
+tipo
+Normal  Tumor 
+    60     60 
+IDs de paciente unicos: 60 
+                  amostra          titulo  tipo paciente
+Lung Cancer 2T  GSM494556  Lung Cancer 2T Tumor        2
+Lung Cancer 3T  GSM494557  Lung Cancer 3T Tumor        3
+Lung Cancer 6T  GSM494558  Lung Cancer 6T Tumor        6
+Lung Cancer 17T GSM494559 Lung Cancer 17T Tumor       17
+Lung Cancer 32T GSM494560 Lung Cancer 32T Tumor       32
+Lung Cancer 33T GSM494561 Lung Cancer 33T Tumor       33
+Lung Cancer 37T GSM494562 Lung Cancer 37T Tumor       37
+Lung Cancer 40T GSM494563 Lung Cancer 40T Tumor       40
+PCA variancia PC1/PC2: 20 / 16.4 %
+CORTE: FDR < 0.05 e |logFC| >= 1
+DIFERENCIALMENTE EXPRESSOS: 1960 conjuntos de sondas (up: 591, down: 1369) de 54675
+Conjuntos de sondas anotados como EGFR: 9 
+                  logFC      P.Value    adj.P.Val
+201984_s_at  1.09105433 4.536645e-09 4.300296e-08
+201983_s_at  0.96318133 5.321324e-08 3.992636e-07
+224999_at    0.77006217 1.010654e-06 5.786127e-06
+210984_x_at  0.56925300 8.600536e-06 4.022879e-05
+211607_x_at  0.54123817 2.591056e-05 1.089906e-04
+211551_at    0.13550200 1.594881e-04 5.558751e-04
+211550_at    0.06315750 2.423077e-02 4.709122e-02
+1565483_at   0.13744333 6.658379e-02 1.123879e-01
+1565484_x_at 0.07893033 2.118024e-01 2.967177e-01
+EGFR passa no corte (alguma sonda)?: TRUE 
+EGFR melhor sonda: 201984_s_at logFC=1.091 FDR=4.3e-08
+null device 
+          1 
+RESUMO_FINAL|DE=1960|UP=591|DOWN=1369|CORTE=FDR<0.05,|logFC|>=1|EGFR_PASSA=TRUE|EGFR_NSONDAS=9|EGFR_BEST_LOGFC=1.091|EGFR_BEST_FDR=4.3e-08
